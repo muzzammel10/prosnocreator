@@ -1548,16 +1548,19 @@
 
         /* ========== নতুন আইডি কার্ড ডিজাইন (স্ক্রিনশট অনুযায়ী) ========== */
         .id-card-container {
+            display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 5px;
+            grid-template-rows: repeat(2, auto);
+            gap: 4mm;
             justify-items: center;
+            align-items: start;
         }
 
         .id-card {
             width: 54mm;
             min-height: 86mm;
-            border: 1.5px solid #1a6b3c;
-            border-radius: 6px;
+            border: 2px solid #0d5c2e;
+            border-radius: 4px;
             overflow: hidden;
             background: #fff;
             font-size: 8.5px;
@@ -1568,58 +1571,107 @@
             position: relative;
         }
 
+        /* ===== সামনের হেডার — স্ক্রিনশট স্টাইল ===== */
         .id-card-header {
-            background: linear-gradient(180deg, #0d5c2e 0%, #1a7a3c 60%, #c9a227 100%);
-            padding: 4px 3px 3px;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(201,162,39,0.35) 0 2px, transparent 3px),
+                radial-gradient(circle at 80% 40%, rgba(201,162,39,0.3) 0 2px, transparent 3px),
+                radial-gradient(circle at 50% 70%, rgba(255,255,255,0.08) 0 3px, transparent 4px),
+                linear-gradient(165deg, #0a4d28 0%, #146b36 40%, #1a7a3c 70%, #0d5c2e 100%);
+            background-size: 18px 18px, 22px 22px, 14px 14px, 100% 100%;
+            padding: 6px 4px 8px;
             text-align: center;
             position: relative;
-            border-bottom: 2px solid #c9a227;
+            border-bottom: 2.5px solid #c9a227;
+            overflow: hidden;
         }
 
         .id-card-header::before {
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0;
-            height: 3px;
-            background: repeating-linear-gradient(90deg, #c9a227 0px, #c9a227 5px, transparent 5px, transparent 9px);
+            height: 4px;
+            background: linear-gradient(90deg, #0d5c2e, #c9a227 20%, #f1d27a 50%, #c9a227 80%, #0d5c2e);
         }
 
-        .id-card-header .madrasa-name-ar {
-            font-size: 7px;
-            color: #fff;
-            font-weight: bold;
-            line-height: 1.15;
-            margin: 1px 0 0;
-            white-space: nowrap;
-            direction: rtl;
-        }
-
-        .id-card-header .madrasa-name-en {
-            font-size: 5.8px;
-            color: #e91e8c;
-            font-weight: bold;
-            line-height: 1.15;
-            white-space: nowrap;
-            letter-spacing: 0.2px;
-        }
-
-        .id-card-header .madrasa-name-bn {
-            font-size: 7px;
-            color: #fff;
-            font-weight: bold;
-            line-height: 1.15;
-            margin: 1px 0 0;
-            white-space: nowrap;
+        .id-card-header::after {
+            content: '';
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            bottom: -1px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
         }
 
         .id-card-logo {
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             border: 2px solid #c9a227;
             object-fit: cover;
             display: block;
-            margin: 0 auto 3px;
+            margin: 2px auto 3px;
+            position: relative;
+            z-index: 1;
+            background: #fff;
+        }
+
+        .id-card-header .madrasa-name-ar {
+            font-size: 8.5px;
+            color: #b8f0c8;
+            font-weight: bold;
+            line-height: 1.3;
+            margin: 1px 0 0;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            direction: rtl;
+            display: block;
+            max-width: 100%;
+            padding: 0 4px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.25);
+        }
+
+        .id-card-header .madrasa-name-en {
+            font-size: 7.2px;
+            color: #ff69b4;
+            font-weight: bold;
+            line-height: 1.3;
+            margin-top: 2px;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            letter-spacing: 0.1px;
+            display: block;
+            max-width: 100%;
+            padding: 0 4px;
+            box-sizing: border-box;
+            text-transform: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .id-card-header .madrasa-name-bn {
+            font-size: 8.8px;
+            color: #fff;
+            font-weight: bold;
+            line-height: 1.3;
+            margin: 2px 0 2px;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            display: block;
+            max-width: 100%;
+            padding: 0 4px 4px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.2);
         }
 
         .id-card-body {
@@ -1627,55 +1679,72 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 5px 5px 3px;
+            padding: 8px 6px 4px;
+            background: #fff;
         }
 
         .id-card-photo {
-            width: 45px;
-            height: 50px;
+            width: 48px;
+            height: 54px;
             object-fit: cover;
-            border: 2px solid #1a6b3c;
-            border-radius: 4px;
-            margin-bottom: 4px;
+            border: 2.5px solid #1abc9c;
+            border-radius: 3px;
+            margin-bottom: 5px;
+            background: #e8f8f5;
         }
 
         .id-card-student-name {
-            font-size: 9.5px;
-            font-weight: bold;
+            font-size: 11px;
+            font-weight: 800;
             color: #c0392b;
             text-align: center;
-            margin: 0 0 3px;
-            line-height: 1.2;
+            margin: 0 0 5px;
+            line-height: 1.25;
             word-break: break-word;
+            letter-spacing: 0.2px;
         }
 
         .id-card-info {
             width: 100%;
-            font-size: 7px;
-            color: #222;
-            line-height: 1.55;
+            font-size: 8px;
+            color: #1a1a1a;
+            line-height: 1.65;
+            padding: 0 2px;
         }
 
         .id-card-info-row {
             display: flex;
-            border-bottom: 1px dotted #ccc;
+            align-items: baseline;
             padding: 1px 0;
+            border-bottom: none;
         }
 
         .id-card-info-label {
-            color: #1a6b3c;
+            color: #0d4a28;
             font-weight: bold;
-            min-width: 28px;
+            min-width: 32px;
             flex-shrink: 0;
+        }
+
+        .id-card-info-sep {
+            color: #0d4a28;
+            font-weight: bold;
+            margin: 0 3px 0 1px;
+            flex-shrink: 0;
+        }
+
+        .id-card-info-val {
+            flex: 1;
+            word-break: break-word;
         }
 
         .id-card-footer-section {
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end;
             align-items: flex-end;
-            padding: 3px 5px 4px;
-            border-top: 1px solid #e0e0e0;
-            margin-top: 2px;
+            padding: 2px 8px 6px;
+            margin-top: auto;
+            background: #fff;
         }
 
         .id-card-qr {
@@ -1685,19 +1754,20 @@
 
         .id-card-sign {
             text-align: center;
-            font-size: 6.5px;
-            color: #555;
+            font-size: 7px;
+            color: #333;
+            font-weight: 600;
         }
 
         .id-card-sign-line {
             border-top: 1px solid #333;
-            width: 45px;
-            margin-bottom: 2px;
+            width: 48px;
+            margin: 0 auto 2px;
         }
 
         .id-card-wave {
-            height: 10px;
-            background: linear-gradient(135deg, #1a6b3c, #c9a227);
+            height: 14px;
+            background: linear-gradient(90deg, #0d5c2e 0%, #1a7a3c 35%, #c9a227 70%, #0d5c2e 100%);
             position: relative;
             overflow: hidden;
             flex-shrink: 0;
@@ -1706,31 +1776,32 @@
         .id-card-wave::before {
             content: '';
             position: absolute;
-            bottom: 0; left: -10px;
-            width: 120%;
+            top: -8px;
+            left: -5%;
+            right: -5%;
             height: 16px;
-            background: rgba(255,255,255,0.3);
-            border-radius: 50% 50% 0 0;
+            background: #fff;
+            border-radius: 0 0 50% 50% / 0 0 100% 100%;
         }
 
-        /* --- পেছনের কার্ড (Back) --- */
+        /* ===== পেছনের কার্ড ===== */
         .id-card-back {
             width: 54mm;
-            min-height: 85mm;
+            min-height: 86mm;
             border: 2px solid #1a6b3c;
-            border-radius: 8px;
+            border-radius: 6px;
             overflow: hidden;
             background: #fff;
             font-size: 9px;
             display: flex;
             flex-direction: column;
-            font-family: 'SutonnyOMJ', Arial, sans-serif;
+            font-family: 'SutonnyOMJ', 'SolaimanLipi', Arial, sans-serif;
             box-shadow: 0 2px 6px rgba(0,0,0,0.15);
         }
 
         .id-card-back-top {
             background: linear-gradient(135deg, #1a6b3c, #0d4a28);
-            padding: 5px;
+            padding: 6px 5px;
             text-align: center;
             border-bottom: 3px solid #c9a227;
             position: relative;
@@ -1745,9 +1816,9 @@
         }
 
         .id-card-back-notice {
-            font-size: 7px;
+            font-size: 6.5px;
             color: #fff;
-            line-height: 1.4;
+            line-height: 1.35;
             font-style: italic;
         }
 
@@ -1757,56 +1828,100 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 8px 6px;
+            padding: 6px 6px 4px;
             text-align: center;
-            gap: 4px;
+            gap: 3px;
         }
 
         .id-card-back-arabic {
-            font-size: 10px;
+            font-size: 9px;
             color: #1a6b3c;
             font-weight: bold;
             direction: rtl;
-            line-height: 1.4;
+            line-height: 1.3;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            max-width: 100%;
+            padding: 0 2px;
         }
 
         .id-card-back-logo {
-            width: 50px;
-            height: 50px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            border: 3px solid #c9a227;
+            border: 2px solid #c9a227;
             object-fit: cover;
         }
 
         .id-card-back-name-bn {
-            font-size: 9px;
+            font-size: 9.5px;
             font-weight: bold;
             color: #0d4a28;
             line-height: 1.3;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            max-width: 100%;
+            padding: 0 2px;
         }
 
         .id-card-back-name-en {
             font-size: 7px;
-            color: #c9a227;
+            color: #c2185b;
             font-weight: bold;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            max-width: 100%;
+            padding: 0 2px;
+        }
+
+        .id-card-back-qr-wrap {
+            margin: 4px 0 2px;
+            padding: 4px;
+            background: #fff;
+            border: 1.5px solid #1a6b3c;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .id-card-back-qr-wrap > div {
+            width: 90px !important;
+            height: 90px !important;
+        }
+
+        .id-card-back-qr-wrap img,
+        .id-card-back-qr-wrap canvas {
+            width: 90px !important;
+            height: 90px !important;
+        }
+
+        .id-card-back-student {
+            font-size: 8px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 2px;
         }
 
         .id-card-back-address {
-            font-size: 7px;
+            font-size: 6.5px;
             color: #444;
-            line-height: 1.4;
+            line-height: 1.35;
             border-top: 1px dashed #1a6b3c;
-            padding-top: 4px;
+            padding-top: 3px;
+            margin-top: 2px;
             width: 100%;
         }
 
         .id-card-back-mobile {
-            font-size: 7.5px;
+            font-size: 7px;
             color: #1a6b3c;
             font-weight: bold;
         }
 
-        /* প্রিন্টে দুই পেজ আলাদা */
         .id-card-print-page {
             page-break-after: always;
         }
@@ -2194,6 +2309,26 @@
 .dynamic-content-wrapper * {
     font-size: var(--p-font-size) !important;
 }
+
+.dynamic-content-wrapper .id-card,
+.dynamic-content-wrapper .id-card *,
+.dynamic-content-wrapper .id-card-back,
+.dynamic-content-wrapper .id-card-back * {
+    font-size: revert !important;
+}
+.dynamic-content-wrapper .id-card .madrasa-name-ar { font-size: 8.5px !important; }
+.dynamic-content-wrapper .id-card .madrasa-name-en { font-size: 7.2px !important; }
+.dynamic-content-wrapper .id-card .madrasa-name-bn { font-size: 8.8px !important; }
+.dynamic-content-wrapper .id-card .id-card-student-name { font-size: 11px !important; }
+.dynamic-content-wrapper .id-card .id-card-info { font-size: 8px !important; }
+.dynamic-content-wrapper .id-card .id-card-sign { font-size: 7px !important; }
+.dynamic-content-wrapper .id-card-back .id-card-back-notice { font-size: 6.5px !important; }
+.dynamic-content-wrapper .id-card-back .id-card-back-arabic { font-size: 9px !important; }
+.dynamic-content-wrapper .id-card-back .id-card-back-name-bn { font-size: 9.5px !important; }
+.dynamic-content-wrapper .id-card-back .id-card-back-name-en { font-size: 7px !important; }
+.dynamic-content-wrapper .id-card-back .id-card-back-student { font-size: 8px !important; }
+.dynamic-content-wrapper .id-card-back .id-card-back-address { font-size: 6.5px !important; }
+.dynamic-content-wrapper .id-card-back .id-card-back-mobile { font-size: 7px !important; }
 
 .dynamic-content-wrapper .table th, 
 .dynamic-content-wrapper .table td,
@@ -6086,7 +6221,11 @@ body.public-view-readonly #ieFabContainer { display: none !important; }
         <div class="card-content">
             <div class="form-group">
                 <label class="form-label">মাদরাসার নাম (ইংরেজি)</label>
-                <input type="text" id="madrasaNameEnInput" class="form-control" placeholder="e.g. PARAGRAM SINGAPUR MARKET NURANI MADRASA">
+                <input type="text" id="madrasaNameEnInput" class="form-control" placeholder="e.g. Paragram Singapur Market Noorani & Hifzul Quran Madrasa">
+            </div>
+            <div class="form-group">
+                <label class="form-label">মাদরাসার নাম (আরবি)</label>
+                <input type="text" id="madrasaNameArInput" class="form-control" dir="rtl" placeholder="مثال: فاراغرام سينغافور ماركيت نوراني و حفظ القرآن مدرسة">
             </div>
             <div class="form-group">
                 <label class="form-label">মাদরাসার ঠিকানা (বাংলা)</label>
@@ -6111,6 +6250,7 @@ body.public-view-readonly #ieFabContainer { display: none !important; }
         <div class="card-content" style="font-size:15px; line-height:2;">
             <p><strong>মাদরাসার নাম (বাংলা):</strong> <span id="previewMadrasaName">—</span></p>
             <p><strong>মাদরাসার নাম (ইংরেজি):</strong> <span id="previewMadrasaNameEn">—</span></p>
+            <p><strong>মাদরাসার নাম (আরবি):</strong> <span id="previewMadrasaNameAr" dir="rtl">—</span></p>
             <p><strong>বাংলা ঠিকানা:</strong> <span id="previewMadrasaAddress">—</span></p>
             <p><strong>ইংরেজি ঠিকানা:</strong> <span id="previewMadrasaAddressEn">—</span></p>
             <p><strong>মোবাইল:</strong> <span id="previewMadrasaMobile">—</span></p>
@@ -6847,6 +6987,7 @@ const firebaseConfig = {
         let currentMadrasaAddress = "";
         let currentMadrasaAddressEn = "";
         let currentMadrasaNameEn = "";
+        let currentMadrasaNameAr = "";
         let currentMadrasaMobile = "";
         let currentUserUid = null;
         let isRegistering = false;
@@ -7100,6 +7241,7 @@ function updateTotalFeeDisplay() {
                     if (userData.address) currentMadrasaAddress = userData.address;
                     if (userData.addressEn) currentMadrasaAddressEn = userData.addressEn;
                     if (userData.nameEn) currentMadrasaNameEn = userData.nameEn;
+                    if (userData.nameAr) currentMadrasaNameAr = userData.nameAr;
                     if (userData.mobile) currentMadrasaMobile = userData.mobile;
                     
                     // এডমিনের লোগো সেট করা
@@ -7130,6 +7272,11 @@ function updateTotalFeeDisplay() {
                         const adminData = adminQuery.docs[0].data();
                         if (adminData.isBlocked === true) isMadrasaBlocked = true;
                         if (adminData.madrasaName) currentMadrasaName = adminData.madrasaName;
+                        if (adminData.nameEn) currentMadrasaNameEn = adminData.nameEn;
+                        if (adminData.nameAr) currentMadrasaNameAr = adminData.nameAr;
+                        if (adminData.address) currentMadrasaAddress = adminData.address;
+                        if (adminData.addressEn) currentMadrasaAddressEn = adminData.addressEn;
+                        if (adminData.mobile) currentMadrasaMobile = adminData.mobile;
                         
                         // এডমিনের লোগো সেট করা (অন্য ইউজারদের জন্য)
                         if (adminData.logoUrl && adminData.logoUrl.trim() !== "") {
@@ -10761,17 +10908,21 @@ async function markAllAttendance(status) {
             const address = document.getElementById('madrasaAddressInput').value.trim();
             const addressEn = document.getElementById('madrasaAddressEnInput').value.trim();
             const nameEn = document.getElementById('madrasaNameEnInput').value.trim();
+            const nameArEl = document.getElementById('madrasaNameArInput');
+            const nameAr = nameArEl ? nameArEl.value.trim() : '';
             const mobile = document.getElementById('madrasaMobileInput').value.trim();
             try {
                 await db.collection('users').doc(currentUserUid).update({
                     address: address,
                     addressEn: addressEn,
                     nameEn: nameEn,
+                    nameAr: nameAr,
                     mobile: mobile
                 });
                 currentMadrasaAddress = address;
                 currentMadrasaAddressEn = addressEn;
                 currentMadrasaNameEn = nameEn;
+                currentMadrasaNameAr = nameAr;
                 currentMadrasaMobile = mobile;
                 updateMadrasaInfoPreview();
                 const msg = document.getElementById('madrasaInfoSaveMsg');
@@ -10785,11 +10936,13 @@ async function markAllAttendance(status) {
         function updateMadrasaInfoPreview() {
             const n = document.getElementById('previewMadrasaName');
             const ne = document.getElementById('previewMadrasaNameEn');
+            const nar = document.getElementById('previewMadrasaNameAr');
             const a = document.getElementById('previewMadrasaAddress');
             const ae = document.getElementById('previewMadrasaAddressEn');
             const m = document.getElementById('previewMadrasaMobile');
             if (n) n.textContent = currentMadrasaName || '—';
             if (ne) ne.textContent = currentMadrasaNameEn || '—';
+            if (nar) nar.textContent = currentMadrasaNameAr || '—';
             if (a) a.textContent = currentMadrasaAddress || '—';
             if (ae) ae.textContent = currentMadrasaAddressEn || '—';
             if (m) m.textContent = currentMadrasaMobile || '—';
@@ -10799,10 +10952,12 @@ async function markAllAttendance(status) {
             const addrEl = document.getElementById('madrasaAddressInput');
             const addrEnEl = document.getElementById('madrasaAddressEnInput');
             const nameEnEl = document.getElementById('madrasaNameEnInput');
+            const nameArEl = document.getElementById('madrasaNameArInput');
             const mobEl = document.getElementById('madrasaMobileInput');
             if (addrEl) addrEl.value = currentMadrasaAddress || '';
             if (addrEnEl) addrEnEl.value = currentMadrasaAddressEn || '';
             if (nameEnEl) nameEnEl.value = currentMadrasaNameEn || '';
+            if (nameArEl) nameArEl.value = currentMadrasaNameAr || '';
             if (mobEl) mobEl.value = currentMadrasaMobile || '';
             updateMadrasaInfoPreview();
             // অটো নোটিফিকেশন সেটিং লোড
@@ -13856,9 +14011,8 @@ if (['admitCard', 'results', 'seatPlan', 'resultSheet', 'teacherWiseResult', 'pr
 }
                     case 'idCard': {
                         const sortedStudents = studentsToPrint.sort((a, b) => a.roll - b.roll);
-                        const cardsPerPage = 9; // A4 তে ৩×৩ = ৯টি (গলায় ঝোলানোর জন্য উপযুক্ত সাইজ)
+                        const cardsPerPage = 6;
 
-                        // সামনের পেজগুলো (Front - ছাত্রের তথ্য)
                         let frontPagesHtml = '';
                         for (let i = 0; i < sortedStudents.length; i += cardsPerPage) {
                             const pageStudents = sortedStudents.slice(i, i + cardsPerPage);
@@ -13866,27 +14020,32 @@ if (['admitCard', 'results', 'seatPlan', 'resultSheet', 'teacherWiseResult', 'pr
                             frontPagesHtml += `<div class="pdf-page id-card-print-page"><div class="pdf-grid-container id-card-container">${cardsHtml}</div></div>`;
                         }
 
-                        // পেছনের পেজ — পুরো PDF-এ শুধু এক পিস ব্যাক কার্ড
-                        const backPagesHtml = `<div class="pdf-page"><div class="pdf-grid-container id-card-container" style="grid-template-columns:1fr;justify-items:center;padding-top:20mm;">${generateIdCardBackHtml()}</div></div>`;
+                        let backPagesHtml = '';
+                        for (let i = 0; i < sortedStudents.length; i += cardsPerPage) {
+                            const pageStudents = sortedStudents.slice(i, i + cardsPerPage);
+                            const cardsHtml = pageStudents.map(s => generateIdCardBackHtml(s)).join('');
+                            backPagesHtml += `<div class="pdf-page id-card-print-page"><div class="pdf-grid-container id-card-container">${cardsHtml}</div></div>`;
+                        }
 
                         htmlContent = frontPagesHtml + backPagesHtml;
                         containerClass = '';
 
-                        // QR কোড রেন্ডার
                         setTimeout(() => {
                             sortedStudents.forEach(student => {
-                                const el = document.getElementById(`qr_front_${student.id}`);
+                                const el = document.getElementById(`qr_back_${student.id}`);
                                 if (el && el.children.length === 0) {
                                     try {
                                         new QRCode(el, {
-                                            text: student.id,
-                                            width: 32,
-                                            height: 32,
-                                            colorDark: '#1a6b3c',
+                                            text: String(student.id),
+                                            width: 90,
+                                            height: 90,
+                                            colorDark: '#0d4a28',
                                             colorLight: '#ffffff',
                                             correctLevel: QRCode.CorrectLevel.M
                                         });
-                                    } catch(e) { el.textContent = student.id.substring(0,8); }
+                                    } catch(e) {
+                                        el.textContent = String(student.id).substring(0, 10);
+                                    }
                                 }
                             });
                         }, 400);
@@ -14013,24 +14172,28 @@ showModal('reportViewModal');
         ? currentMadrasaLogo : '';
     const logoHtml = logoSrc
         ? `<img src="${logoSrc}" class="id-card-logo" alt="লোগো">`
-        : `<div style="width:28px;height:28px;border-radius:50%;border:2px solid #c9a227;background:#1a6b3c;display:flex;align-items:center;justify-content:center;margin:0 auto 2px;font-size:14px;">🕌</div>`;
+        : `<div class="id-card-logo" style="display:flex;align-items:center;justify-content:center;background:#1a6b3c;color:#fff;font-size:14px;">🕌</div>`;
     const photoSrc = student.photo || '';
     const photoHtml = photoSrc
         ? `<img src="${photoSrc}" class="id-card-photo" alt="ছবি">`
-        : `<div class="id-card-photo" style="display:flex;align-items:center;justify-content:center;background:#e3f2fd;color:#aaa;font-size:20px;">👤</div>`;
-    const qrId = `qr_front_${student.id}`;
+        : `<div class="id-card-photo" style="display:flex;align-items:center;justify-content:center;color:#aaa;font-size:22px;">👤</div>`;
     const className = (typeof getClassNameById === 'function' ? getClassNameById(student.class) : '') || student.class || '—';
-    // বিভাগ: হিফজ/নূরানী ইত্যাদি থাকলে সেটা, নাহলে ক্লাসের নাম
     const dept = student.department || student.section || className;
+    const arName = (typeof currentMadrasaNameAr !== 'undefined' && currentMadrasaNameAr && String(currentMadrasaNameAr).trim())
+        ? currentMadrasaNameAr
+        : 'فاراغرام سينغافور ماركيت نوراني و حفظ القرآن مدرسة';
+    const enName = (typeof currentMadrasaNameEn !== 'undefined' && currentMadrasaNameEn && String(currentMadrasaNameEn).trim())
+        ? currentMadrasaNameEn
+        : 'Paragram Singapur Market Noorani & Hifzul Quran Madrasa';
+    const bnName = currentMadrasaName || '';
 
-    // সামনের কার্ড (Front) — স্ক্রিনশটের মতো
     const frontCard = `
     <div class="id-card">
         <div class="id-card-header">
             ${logoHtml}
-            <div class="madrasa-name-ar">فاراغرام سينغافور ماركيت نوراني و حفظ القران مدرسة</div>
-            ${currentMadrasaNameEn ? `<div class="madrasa-name-en">${currentMadrasaNameEn}</div>` : ''}
-            <div class="madrasa-name-bn">${currentMadrasaName || ''}</div>
+            <div class="madrasa-name-ar">${arName}</div>
+            <div class="madrasa-name-en">${enName}</div>
+            <div class="madrasa-name-bn">${bnName}</div>
         </div>
         <div class="id-card-body">
             ${photoHtml}
@@ -14038,26 +14201,27 @@ showModal('reportViewModal');
             <div class="id-card-info">
                 <div class="id-card-info-row">
                     <span class="id-card-info-label">পিতা</span>
-                    <span>: ${student.fatherName || '—'}</span>
+                    <span class="id-card-info-sep">ঃ</span>
+                    <span class="id-card-info-val">${student.fatherName || '—'}</span>
                 </div>
                 <div class="id-card-info-row">
                     <span class="id-card-info-label">বিভাগ</span>
-                    <span>: ${dept}</span>
+                    <span class="id-card-info-sep">ঃ</span>
+                    <span class="id-card-info-val">${dept}</span>
                 </div>
                 <div class="id-card-info-row">
                     <span class="id-card-info-label">ঠিকানা</span>
-                    <span>: ${student.address || '—'}</span>
+                    <span class="id-card-info-sep">ঃ</span>
+                    <span class="id-card-info-val">${student.address || '—'}</span>
                 </div>
                 <div class="id-card-info-row">
                     <span class="id-card-info-label">মোবাইল</span>
-                    <span>: ${student.mobile || student.parentMobile || '—'}</span>
+                    <span class="id-card-info-sep">ঃ</span>
+                    <span class="id-card-info-val">${student.mobile || student.parentMobile || '—'}</span>
                 </div>
             </div>
         </div>
         <div class="id-card-footer-section">
-            <div>
-                <div id="${qrId}" style="width:32px;height:32px;"></div>
-            </div>
             <div class="id-card-sign">
                 <div class="id-card-sign-line"></div>
                 মুহতামিম
@@ -14069,26 +14233,39 @@ showModal('reportViewModal');
     return frontCard;
 }
 
-// আইডি কার্ডের পেছনের পেজ (Back) — মাদ্রাসার পরিচয়
-function generateIdCardBackHtml() {
+// আইডি কার্ডের পেছনের পেজ (Back) — নাম + বড় QR
+function generateIdCardBackHtml(student) {
     const logoSrc = (currentMadrasaLogo && !currentMadrasaLogo.includes('placeholder'))
         ? currentMadrasaLogo : '';
     const logoHtml = logoSrc
         ? `<img src="${logoSrc}" class="id-card-back-logo" alt="লোগো">`
-        : `<div class="id-card-back-logo" style="display:flex;align-items:center;justify-content:center;background:#1a6b3c;color:white;font-size:24px;">🕌</div>`;
+        : `<div class="id-card-back-logo" style="display:flex;align-items:center;justify-content:center;background:#1a6b3c;color:white;font-size:18px;">🕌</div>`;
+    const arName = (typeof currentMadrasaNameAr !== 'undefined' && currentMadrasaNameAr && String(currentMadrasaNameAr).trim())
+        ? currentMadrasaNameAr
+        : 'فاراغرام سينغافور ماركيت نوراني و حفظ القرآن مدرسة';
+    const enName = (typeof currentMadrasaNameEn !== 'undefined' && currentMadrasaNameEn && String(currentMadrasaNameEn).trim())
+        ? currentMadrasaNameEn
+        : 'Paragram Singapur Market Noorani & Hifzul Quran Madrasa';
+    const sid = student && student.id ? student.id : 'unknown';
+    const sname = student && student.name ? student.name : '';
+    const qrId = `qr_back_${sid}`;
 
     return `
     <div class="id-card-back">
         <div class="id-card-back-top">
             <div class="id-card-back-notice">
-                এই কার্ডটি প্রতিষ্ঠানের নিজস্ব পরিচিতি, ব্যবহারকারী ব্যতীত অন্য কোথাও পাওয়া গেলে অনুগ্রহ করে মাদ্রাসার ঠিকানায় পৌঁছে দেওয়ার জন্য অনুরোধ করা হল।
+                এই কার্ডটি প্রতিষ্ঠানের নিজস্ব পরিচিতি। হারালে মাদ্রাসায় জমা দিন।
             </div>
         </div>
         <div class="id-card-back-body">
             ${logoHtml}
-            <div class="id-card-back-arabic">فاراغرام سينغافور ماركيت نوراني و حفظ القران مدرسة</div>
-            ${currentMadrasaNameEn ? `<div class="id-card-back-name-en" style="color:#c2185b;">${currentMadrasaNameEn}</div>` : ''}
+            <div class="id-card-back-arabic">${arName}</div>
+            <div class="id-card-back-name-en">${enName}</div>
             <div class="id-card-back-name-bn">${currentMadrasaName || ''}</div>
+            <div class="id-card-back-qr-wrap">
+                <div id="${qrId}"></div>
+            </div>
+            ${sname ? `<div class="id-card-back-student">${sname}</div>` : ''}
             ${currentMadrasaAddress ? `<div class="id-card-back-address">${currentMadrasaAddress}</div>` : ''}
             ${currentMadrasaMobile ? `<div class="id-card-back-mobile">মোবাইলঃ ${currentMadrasaMobile}</div>` : ''}
         </div>
