@@ -1,0 +1,98 @@
+/* START: Compact Fee Table CSS */
+
+/* টেবিলের হেডার যদি থেকেও থাকে, তা লুকানো হবে */
+#feeTableBody tr, #teacherFeeTableBody tr {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.fee-compact-row td {
+    vertical-align: middle !important;
+    padding: 8px 5px !important; /* প্যাডিং কমানো হয়েছে */
+}
+
+/* ১ম কলাম: ছাত্রের তথ্য */
+.fee-student-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.fee-student-img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    object-fit: cover;
+}
+.fee-student-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+.fee-student-name {
+    font-size: 15px;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
+}
+.fee-student-meta {
+    font-size: 11px;
+    color: #666;
+    margin-top: 2px;
+}
+
+/* ২য় কলাম: মাস ও টাকা */
+.fee-month-amount-cell {
+    text-align: center;
+    min-width: 80px;
+}
+.fee-month-text {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 2px;
+}
+.fee-amount-text {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--primary); /* গ্রিন কালার */
+}
+
+/* ৩য় কলাম: স্ট্যাটাস ও অ্যাকশন */
+.fee-action-cell {
+    text-align: right; /* সব ডান পাশে থাকবে */
+    min-width: 90px;
+}
+.fee-badge-pill {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.fee-btn-group {
+    display: flex;
+    justify-content: flex-end; /* ডান দিকে বাটন */
+    gap: 5px;
+}
+.btn-icon-tiny {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    color: white;
+}
+.btn-collect-sm {
+    background-color: var(--success);
+    color: white;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* END: Compact Fee Table CSS */

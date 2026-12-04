@@ -1,0 +1,1643 @@
+/* === START: New Result/Marksheet Styles inspired by screenshot === */
+        .new-marksheet-container,
+        .new-result-sheet-container {
+            font-family: 'SutonnyOMJ', Arial, sans-serif;
+            /* A common Bengali font */
+            position: relative;
+            background: #fff;
+            padding: 15px;
+        }
+
+        .marksheet-print-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .new-marksheet {
+            border: 5px solid #a84300;
+            padding: 10px;
+            background-color: #fff;
+            /* Changed from #fde6d4 to white */
+        }
+
+        .new-marksheet-header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .new-marksheet-header h2 {
+            color: #006400;
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .new-marksheet-header .logos {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+        }
+
+        .new-marksheet-header img {
+            height: 60px;
+            width: 60px;
+            object-fit: contain;
+        }
+
+        .new-marksheet-header img.student-photo {
+            border: 2px solid #006400;
+        }
+
+        .new-marksheet-info table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .new-marksheet-info td {
+            border: 1px solid #333;
+            padding: 4px 8px;
+        }
+
+        .new-marksheet-info .label-col {
+            font-weight: bold;
+            width: 50px;
+        }
+
+        .new-marksheet-info .bg-green {
+            background-color: #a2d2a2;
+        }
+
+        .new-marksheet-info .bg-yellow {
+            background-color: #f7e7a7;
+        }
+
+        .new-marksheet-info .bg-orange {
+            background-color: #f5c8a8;
+        }
+
+        .new-marksheet-info .bg-blue {
+            background-color: #a7d8f7;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .subjects-and-summary-container {
+            border: 2px solid #800080;
+            background-color: #fff;
+        }
+
+        .subjects-and-summary-container .subjects-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .subjects-and-summary-container .subjects-table th,
+        .subjects-and-summary-container .subjects-table td {
+            border: 1px solid #800080;
+            padding: 6px 10px;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        .subjects-and-summary-container .subjects-table th {
+            background-color: #f0e6f0;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .subjects-and-summary-container .subjects-table td:last-child {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .new-marksheet-summary table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0;
+            border-top: 2px solid #800080;
+        }
+
+        .new-marksheet-summary td {
+            font-size: 16px;
+            padding: 6px 15px;
+            font-weight: bold;
+        }
+
+        .new-marksheet-summary td:first-child {
+            width: 70%;
+        }
+
+        .new-marksheet-summary td:last-child {
+            text-align: center;
+        }
+
+        .new-marksheet-summary tr {
+            border-bottom: 1px solid #ddd;
+        }
+
+        .new-marksheet-summary .divider {
+            border-left: 10px solid #800080;
+        }
+
+        .new-marksheet-summary td {
+            background-color: #d7e9d7;
+        }
+
+        /* New Result Sheet Styles */
+        .new-result-sheet-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .new-result-sheet-header h2 {
+            color: #d9534f;
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .new-result-sheet-header h3,
+        .new-result-sheet-header h4 {
+            margin: 2px 0;
+        }
+
+        .new-result-sheet-container .table {
+            border: 2px solid #337ab7;
+        }
+
+        .new-result-sheet-container .table th {
+            background-color: #d9edf7;
+            color: #31708f;
+            text-align: center;
+            vertical-align: middle;
+            border: 1px solid #bce8f1;
+        }
+
+        .new-result-sheet-container .table td {
+            text-align: center;
+            border: 1px solid #bce8f1;
+        }
+
+        .new-result-sheet-container .table td:nth-child(2) {
+            text-align: left;
+        }
+
+        /* === END: New Result/Marksheet Styles === */
+
+        /* START: New PDF & Reports Styles */
+        .class-checkbox-group,
+        .report-options-group {
+            max-height: 150px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .class-checkbox-group label,
+        .report-options-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .report-options-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+        }
+
+        #pdf-render-area {
+            position: absolute;
+            left: -9999px;
+            top: -9999px;
+            background: #fff;
+        }
+
+    
+        
+       .pdf-page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 8mm;
+            box-sizing: border-box;
+            background: #fff;
+            page-break-after: always;
+        }
+
+        .pdf-page .result-sheet-wrapper {
+            page-break-before: always;
+        }
+
+        .pdf-page .result-sheet-wrapper:first-child {
+            page-break-before: avoid;
+        }
+
+        .pdf-page:last-child {
+            page-break-after: avoid;
+        }
+
+        .print-area .pdf-page {
+            width: 100%;
+            min-height: auto;
+            padding: 3mm;
+        }
+
+        .pdf-grid-container {
+            display: grid;
+            gap: 25px;
+        }
+
+        .admit-card-container {
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            /* Changed from 4 to 3 for 6 cards per page */
+        }
+
+        .admit-card-container img.admit-card-photo {
+            position: absolute;
+            top: 15px;
+            right: 10px;
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border: 2px solid white;
+            border-radius: 4px;
+        }
+
+
+        .id-card-container {
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+        }
+
+        .seat-card-container {
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(6, 1fr);
+        }
+
+        .admit-card {
+            font-family: 'SutonnyOMJ', Arial, serif;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #eaf7f5;
+            display: flex;
+            flex-direction: column;
+            font-size: 13px;
+            color: #000;
+            position: relative;
+        }
+
+        .admit-card-header {
+            background-image: linear-gradient(to right, #4a4a4a, #2c3e50, #4a4a4a);
+            color: white;
+            padding: 8px;
+            text-align: center;
+            position: relative;
+        }
+
+        .admit-card-header h4 {
+            font-size: 25px;
+            margin: 0;
+            color: #e6c027;
+            font-weight: bold;
+        }
+
+        .admit-card-header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120%;
+            height: 20px;
+            background: #eaf7f5;
+            border-radius: 50%;
+        }
+
+        .admit-card-exam-name {
+            background-color: #f39c12;
+            padding: 2px 5px;
+            border-radius: 5px;
+            margin: 15px auto 5px auto;
+            display: inline-block;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .admit-card-title {
+            background-color: #e74c3c;
+            color: white;
+            padding: 6px;
+            text-align: center;
+            width: 80px;
+            margin: 5px auto;
+            font-weight: bold;
+            position: relative;
+            font-size: 20px;
+        }
+
+        .admit-card-title::before,
+        .admit-card-title::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            border-top: 11px solid transparent;
+            border-bottom: 11px solid transparent;
+        }
+
+        .admit-card-title::before {
+            left: -10px;
+            border-right: 10px solid #a93527;
+        }
+
+        .admit-card-title::after {
+            right: -10px;
+            border-left: 10px solid #a93527;
+        }
+
+        .admit-card-body {
+            padding: 5px 10px;
+            flex-grow: 1;
+        }
+
+        .admit-card-body p {
+            margin: 4px 0;
+            border-bottom: 1px dotted #333;
+        }
+        
+          
+
+        .admit-card-footer {
+            background-color: #e74c3c;
+            color: white;
+            text-align: center;
+            padding: 4px;
+            font-size: 11px;
+        }
+
+        .admit-card-signatures {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 35px;
+            padding: 0 5px;
+            font-size: 11px;
+        }
+
+        .admit-card-signatures div {
+            border-top: 1px solid #000;
+            padding-top: 2px;
+        }
+
+        /* ========== নতুন আইডি কার্ড ডিজাইন (স্ক্রিনশট অনুযায়ী) ========== */
+        .id-card-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, auto);
+            gap: 4mm;
+            justify-items: center;
+            align-items: start;
+        }
+
+        .id-card {
+            width: 54mm;
+            min-height: 86mm;
+            border: 2px solid #0d5c2e;
+            border-radius: 4px;
+            overflow: hidden;
+            background: #fff;
+            font-size: 8.5px;
+            display: flex;
+            flex-direction: column;
+            font-family: 'SutonnyOMJ', 'SolaimanLipi', Arial, sans-serif;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+            position: relative;
+        }
+
+        /* ===== সামনের হেডার — স্ক্রিনশট স্টাইল ===== */
+        .id-card-header {
+            background:
+                radial-gradient(circle at 20% 30%, rgba(201,162,39,0.35) 0 2px, transparent 3px),
+                radial-gradient(circle at 80% 40%, rgba(201,162,39,0.3) 0 2px, transparent 3px),
+                radial-gradient(circle at 50% 70%, rgba(255,255,255,0.08) 0 3px, transparent 4px),
+                linear-gradient(165deg, #0a4d28 0%, #146b36 40%, #1a7a3c 70%, #0d5c2e 100%);
+            background-size: 18px 18px, 22px 22px, 14px 14px, 100% 100%;
+            padding: 6px 4px 8px;
+            text-align: center;
+            position: relative;
+            border-bottom: 2.5px solid #c9a227;
+            overflow: hidden;
+        }
+
+        .id-card-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0d5c2e, #c9a227 20%, #f1d27a 50%, #c9a227 80%, #0d5c2e);
+        }
+
+        .id-card-header::after {
+            content: '';
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            bottom: -1px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+
+        .id-card-logo {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #c9a227;
+            object-fit: cover;
+            display: block;
+            margin: 2px auto 3px;
+            position: relative;
+            z-index: 1;
+            background: #fff;
+        }
+
+        .id-card-header .madrasa-name-ar {
+            font-size: 8.5px;
+            color: #b8f0c8;
+            font-weight: bold;
+            line-height: 1.3;
+            margin: 1px 0 0;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            direction: rtl;
+            display: block;
+            max-width: 100%;
+            padding: 0 4px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.25);
+        }
+
+        .id-card-header .madrasa-name-en {
+            font-size: 7.2px;
+            color: #ff69b4;
+            font-weight: bold;
+            line-height: 1.3;
+            margin-top: 2px;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            letter-spacing: 0.1px;
+            display: block;
+            max-width: 100%;
+            padding: 0 4px;
+            box-sizing: border-box;
+            text-transform: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .id-card-header .madrasa-name-bn {
+            font-size: 8.8px;
+            color: #fff;
+            font-weight: bold;
+            line-height: 1.3;
+            margin: 2px 0 2px;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            display: block;
+            max-width: 100%;
+            padding: 0 4px 4px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+        }
+
+        .id-card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 6px 4px;
+            background: #fff;
+        }
+
+        .id-card-photo {
+            width: 48px;
+            height: 54px;
+            object-fit: cover;
+            border: 2.5px solid #1abc9c;
+            border-radius: 3px;
+            margin-bottom: 5px;
+            background: #e8f8f5;
+        }
+
+        .id-card-student-name {
+            font-size: 11px;
+            font-weight: 800;
+            color: #c0392b;
+            text-align: center;
+            margin: 0 0 5px;
+            line-height: 1.25;
+            word-break: break-word;
+            letter-spacing: 0.2px;
+        }
+
+        .id-card-info {
+            width: 100%;
+            font-size: 8px;
+            color: #1a1a1a;
+            line-height: 1.65;
+            padding: 0 2px;
+        }
+
+        .id-card-info-row {
+            display: flex;
+            align-items: baseline;
+            padding: 1px 0;
+            border-bottom: none;
+        }
+
+        .id-card-info-label {
+            color: #0d4a28;
+            font-weight: bold;
+            min-width: 32px;
+            flex-shrink: 0;
+        }
+
+        .id-card-info-sep {
+            color: #0d4a28;
+            font-weight: bold;
+            margin: 0 3px 0 1px;
+            flex-shrink: 0;
+        }
+
+        .id-card-info-val {
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .id-card-footer-section {
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            padding: 2px 8px 6px;
+            margin-top: auto;
+            background: #fff;
+        }
+
+        .id-card-qr {
+            width: 32px;
+            height: 32px;
+        }
+
+        .id-card-sign {
+            text-align: center;
+            font-size: 7px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .id-card-sign-line {
+            border-top: 1px solid #333;
+            width: 48px;
+            margin: 0 auto 2px;
+        }
+
+        .id-card-wave {
+            height: 14px;
+            background: linear-gradient(90deg, #0d5c2e 0%, #1a7a3c 35%, #c9a227 70%, #0d5c2e 100%);
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .id-card-wave::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -5%;
+            right: -5%;
+            height: 16px;
+            background: #fff;
+            border-radius: 0 0 50% 50% / 0 0 100% 100%;
+        }
+
+        /* ===== পেছনের কার্ড ===== */
+        .id-card-back {
+            width: 54mm;
+            min-height: 86mm;
+            border: 2px solid #1a6b3c;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #fff;
+            font-size: 9px;
+            display: flex;
+            flex-direction: column;
+            font-family: 'SutonnyOMJ', 'SolaimanLipi', Arial, sans-serif;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .id-card-back-top {
+            background: linear-gradient(135deg, #1a6b3c, #0d4a28);
+            padding: 6px 5px;
+            text-align: center;
+            border-bottom: 3px solid #c9a227;
+            position: relative;
+        }
+
+        .id-card-back-top::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: repeating-linear-gradient(90deg, #c9a227 0px, #c9a227 6px, transparent 6px, transparent 10px);
+        }
+
+        .id-card-back-notice {
+            font-size: 6.5px;
+            color: #fff;
+            line-height: 1.35;
+            font-style: italic;
+        }
+
+        .id-card-back-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 6px 4px;
+            text-align: center;
+            gap: 3px;
+        }
+
+        .id-card-back-arabic {
+            font-size: 9px;
+            color: #1a6b3c;
+            font-weight: bold;
+            direction: rtl;
+            line-height: 1.3;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            max-width: 100%;
+            padding: 0 2px;
+        }
+
+        .id-card-back-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid #c9a227;
+            object-fit: cover;
+        }
+
+        .id-card-back-name-bn {
+            font-size: 9.5px;
+            font-weight: bold;
+            color: #0d4a28;
+            line-height: 1.3;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            max-width: 100%;
+            padding: 0 2px;
+        }
+
+        .id-card-back-name-en {
+            font-size: 7px;
+            color: #c2185b;
+            font-weight: bold;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            max-width: 100%;
+            padding: 0 2px;
+        }
+
+        .id-card-back-qr-wrap {
+            margin: 4px 0 2px;
+            padding: 4px;
+            background: #fff;
+            border: 1.5px solid #1a6b3c;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .id-card-back-qr-wrap > div {
+            width: 90px !important;
+            height: 90px !important;
+        }
+
+        .id-card-back-qr-wrap img,
+        .id-card-back-qr-wrap canvas {
+            width: 90px !important;
+            height: 90px !important;
+        }
+
+        .id-card-back-student {
+            font-size: 8px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 2px;
+        }
+
+        .id-card-back-address {
+            font-size: 6.5px;
+            color: #444;
+            line-height: 1.35;
+            border-top: 1px dashed #1a6b3c;
+            padding-top: 3px;
+            margin-top: 2px;
+            width: 100%;
+        }
+
+        .id-card-back-mobile {
+            font-size: 7px;
+            color: #1a6b3c;
+            font-weight: bold;
+        }
+
+        .id-card-print-page {
+            page-break-after: always;
+        }
+        /* ========== আইডি কার্ড ডিজাইন শেষ ========== */
+
+        .seat-card {
+            border: 1px solid var(--dark);
+            padding: 10px;
+            text-align: center;
+            background: #fff;
+            font-size: 10px;
+        }
+
+        .seat-card h5 {
+            font-size: 14px;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .seat-card p {
+            margin: 3px 0;
+        }
+
+        .seat-card .roll {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* END: New PDF & Reports Styles */
+
+
+        /* Print Styles */
+        @media print {
+        
+             
+            body {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body * {
+                visibility: hidden;
+            }
+
+            .print-area,
+            .print-area * {
+                visibility: visible;
+            }
+
+            .print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                font-size: 10pt;
+            }
+
+            header,
+            nav,
+            .modal-actions,
+            .no-print {
+                display: none !important;
+            }
+
+            .modal {
+                position: static;
+                background: none;
+                display: block;
+                overflow: visible;
+                box-shadow: none;
+            }
+
+            .modal-content {
+                box-shadow: none;
+                border: none;
+                padding: 3mm;
+                max-height: none;
+                overflow: visible;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .table th,
+            .table td {
+                padding: 4px;
+                font-size: 11pt;
+                border: 1px solid #999;
+            }
+
+            .table th {
+                background-color: #e9e9e9 !important;
+            }
+
+            .marksheet-print-wrapper {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+
+            .marksheet {
+                width: 100%;
+                /* Full width for single column layout on print */
+                page-break-inside: avoid;
+                margin-bottom: 10mm;
+            }
+
+            .marksheet:last-child {
+                margin-bottom: 0;
+            }
+            
+        }
+    
+      /* START: loderer css */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+/* END: লোডারের css */
+
+   /* START: এই কোডটি যোগ করুন */
+        body.modal-open {
+            overflow: hidden;
+        }
+        /* END: এই কোডটি যোগ করুন */
+        
+        /* Developer Profile Card Design */
+.dev-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: center;
+    max-width: 400px;
+    margin: 20px auto;
+    position: relative;
+    padding-bottom: 30px;
+}
+
+.dev-header-bg {
+    background: linear-gradient(to right, #36d1dc, #5b86e5); /* স্ক্রিনশটের মতো গ্র্যাডিয়েন্ট কালার */
+    background: linear-gradient(135deg, #2ab5a3, #3ad5b0); /* স্ক্রিনশটের গ্রিন ভাব আনতে */
+    height: 120px;
+    width: 100%;
+}
+
+.dev-profile-img {
+    width: 140px;
+    height: 140px;
+    margin: -70px auto 10px;
+    border-radius: 50%;
+    background: white;
+    padding: 4px;
+    position: relative;
+}
+
+.dev-profile-img img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #eee;
+}
+
+.dev-info h2 {
+    color: #2c3e50;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.dev-info p {
+    color: #3498db;
+    font-size: 14px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.dev-contact-box {
+    background: #f8f9fa;
+    border: 1px dashed #ccc;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 0 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.dev-contact-box i {
+    color: #555;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.dev-contact-box span {
+    font-size: 12px;
+    color: #777;
+}
+
+.dev-contact-box strong {
+    font-size: 18px;
+    color: #333;
+    letter-spacing: 1px;
+}
+
+.dev-social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dev-social-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    transition: transform 0.3s;
+}
+
+.dev-social-btn:hover {
+    transform: scale(1.1);
+}
+
+.btn-fb { background-color: #1877f2; }
+.btn-info-circle { background-color: #e74c3c; }
+
+.dev-call-btn {
+    background-color: #2c3e50;
+    color: white;
+    padding: 12px 40px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+    box-shadow: 0 4px 10px rgba(44, 62, 80, 0.3);
+    transition: background 0.3s;
+}
+
+.dev-call-btn:hover {
+    background-color: #1a252f;
+}
+
+/* শিক্ষক হাজিরার কালারফুল ড্রপডাউন */
+.att-select {
+    font-weight: bold;
+    border-radius: 5px;
+    padding: 5px;
+    transition: all 0.3s;
+}
+
+.att-present {
+    background-color: #28a745 !important; /* সবুজ */
+    color: white !important;
+    border: 1px solid #218838;
+}
+
+.att-leave {
+    background-color: #ffc107 !important; /* হলুদ/কমলা */
+    color: #333 !important;
+    border: 1px solid #e0a800;
+}
+
+.att-none {
+    background-color: #fff !important;
+    color: #555 !important;
+    border: 1px solid #ccc;
+}
+
+/* বেতন টেবিল ও স্ট্যাটাস ডিজাইন */
+.fee-table-compact th, .fee-table-compact td { padding: 8px 5px; font-size: 13px; vertical-align: middle; }
+.fee-status-badge { padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; display: inline-block; min-width: 60px; text-align: center; }
+.fee-paid { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.fee-due-ranking {
+    margin: 12px 0 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fff8f0 0%, #ffe8e0 100%);
+    border: 1.5px solid #ffccb3;
+    box-shadow: 0 2px 8px rgba(230,100,50,0.08);
+}
+.fee-due-ranking-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #c0392b;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.fee-due-rank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.fee-due-rank-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #f0d0c0;
+    flex-wrap: wrap;
+}
+.fee-due-rank-item.top1 {
+    background: linear-gradient(135deg, #fff5f0, #ffe0d0);
+    border-color: #e74c3c;
+    box-shadow: 0 1px 4px rgba(231,76,60,0.15);
+}
+.fee-due-rank-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 140px;
+}
+.fee-due-rank-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e74c3c;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.fee-due-rank-item:not(.top1) .fee-due-rank-num {
+    background: #e67e22;
+}
+.fee-due-rank-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #2c3e50;
+}
+.fee-due-rank-meta {
+    font-size: 0.75rem;
+    color: #777;
+}
+.fee-due-rank-amount {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #c0392b;
+    white-space: nowrap;
+}
+.fee-due-rank-empty {
+    text-align: center;
+    color: #27ae60;
+    font-size: 0.9rem;
+    padding: 8px;
+    font-weight: 600;
+}
+
+.fee-due { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.action-btn-group { display: flex; gap: 5px; justify-content: center; }
+.action-btn-group .btn { padding: 2px 6px; font-size: 12px; }
+@media (max-width: 600px) { .fee-table-compact th, .fee-table-compact td { font-size: 11px; padding: 6px 3px; } }
+
+/* === ডাইনামিক প্রিন্ট সেটিংস CSS === */
+:root {
+    --p-font-size: 11pt;
+    --p-padding: 4px;
+    --p-scale: 1;
+    --p-width: 100%;
+}
+
+/* যেই কন্টেন্ট প্রিন্ট হবে তার স্টাইল */
+.dynamic-content-wrapper {
+    zoom: var(--p-scale);
+    transform-origin: top left;
+}
+
+.dynamic-content-wrapper * {
+    font-size: var(--p-font-size) !important;
+}
+
+.dynamic-content-wrapper .id-card,
+.dynamic-content-wrapper .id-card *,
+.dynamic-content-wrapper .id-card-back,
+.dynamic-content-wrapper .id-card-back * {
+    font-size: revert !important;
+}
+.dynamic-content-wrapper .id-card .madrasa-name-ar { font-size: 8.5px !important; }
+.dynamic-content-wrapper .id-card .madrasa-name-en { font-size: 7.2px !important; }
+.dynamic-content-wrapper .id-card .madrasa-name-bn { font-size: 8.8px !important; }
+.dynamic-content-wrapper .id-card .id-card-student-name { font-size: 11px !important; }
+.dynamic-content-wrapper .id-card .id-card-info { font-size: 8px !important; }
+.dynamic-content-wrapper .id-card .id-card-sign { font-size: 7px !important; }
+.dynamic-content-wrapper .id-card-back .id-card-back-notice { font-size: 6.5px !important; }
+.dynamic-content-wrapper .id-card-back .id-card-back-arabic { font-size: 9px !important; }
+.dynamic-content-wrapper .id-card-back .id-card-back-name-bn { font-size: 9.5px !important; }
+.dynamic-content-wrapper .id-card-back .id-card-back-name-en { font-size: 7px !important; }
+.dynamic-content-wrapper .id-card-back .id-card-back-student { font-size: 8px !important; }
+.dynamic-content-wrapper .id-card-back .id-card-back-address { font-size: 6.5px !important; }
+.dynamic-content-wrapper .id-card-back .id-card-back-mobile { font-size: 7px !important; }
+
+.dynamic-content-wrapper .table th, 
+.dynamic-content-wrapper .table td,
+.dynamic-content-wrapper td,
+.dynamic-content-wrapper th {
+    font-size: var(--p-font-size) !important;
+    padding: var(--p-padding) !important;
+    line-height: 1.2 !important;
+}
+
+.dynamic-content-wrapper h1,
+.dynamic-content-wrapper h2,
+.dynamic-content-wrapper h3 {
+    font-size: calc(var(--p-font-size) * 1.3) !important;
+}
+
+/* প্রিন্টের সময় এই সেটিংসগুলো কার্যকর হবে */
+@media print {
+    .no-print { display: none !important; }
+
+    .dynamic-content-wrapper {
+        zoom: var(--p-scale);
+        transform-origin: top left;
+    }
+
+    .dynamic-content-wrapper * {
+        font-size: var(--p-font-size) !important;
+    }
+
+    .dynamic-content-wrapper .table th, 
+    .dynamic-content-wrapper .table td,
+    .dynamic-content-wrapper td,
+    .dynamic-content-wrapper th {
+        font-size: var(--p-font-size) !important;
+        padding: var(--p-padding) !important;
+    }
+}
+
+/* START: মোবাইল হেডার ফিক্স (নাম উপরে, বাটন নিচে) */
+@media (max-width: 768px) {
+    /* পুরো হেডার কন্টেন্টকে উপর-নিচে সাজানো */
+    .header-content {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 10px;
+    }
+
+    /* মাদ্রাসার নাম এবং লোগো সেকশন */
+    .logo {
+        width: 100%;
+        justify-content: center; /* মাঝখানে আনা */
+        text-align: center;
+        margin-bottom: 5px; /* নামের নিচে সামান্য ফাঁকা */
+    }
+
+    /* মাদ্রাসার নামের ফন্ট সাইজ ও স্টাইল */
+    .logo h1 {
+        font-size: 20px !important; /* নামটা একটু বড় ও স্পষ্ট হবে */
+        line-height: 1.4;
+        white-space: normal; /* বড় নাম হলে সুন্দরভাবে ভেঙ্গে যাবে */
+    }
+
+    /* বাটন এবং সাল সিলেক্টর সেকশন */
+    .user-actions, 
+    .year-management {
+        width: 100%;
+        justify-content: center !important; /* বাটনগুলো মাঝখানে থাকবে */
+        gap: 15px !important; /* বাটনগুলোর মাঝে ফাঁকা */
+        flex-wrap: wrap;
+    }
+
+    /* সাল নির্বাচনের বক্সটি একটু সুন্দর করা */
+    .year-selector {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 5px 15px;
+        border-radius: 20px;
+    }
+}
+/* END: মোবাইল হেডার ফিক্স */
+
+  /* --- Global Ad Banner Styles (Multi-Banner Slider) --- */
+#globalAdBanner {
+    position: fixed; bottom: 0; left: 0; width: 100%;
+    background: white; box-shadow: 0 -4px 15px rgba(0,0,0,0.15);
+    z-index: 9999; display: none;
+    border-top: 3px solid var(--accent);
+}
+.ad-slider-wrap { position: relative; overflow: hidden; width: 100%; max-height: 85px; }
+.ad-slides { display: flex; transition: transform 0.4s ease; width: 100%; }
+.ad-slide { min-width: 100%; position: relative; }
+.ad-slide img { width: 100%; height: auto; max-height: 85px; object-fit: cover; display: block; }
+.ad-dots { display: flex; justify-content: center; gap: 5px; padding: 4px 0 2px; background: white; }
+.ad-dot { width: 6px; height: 6px; border-radius: 50%; background: #ccc; cursor: pointer; transition: background 0.2s; }
+.ad-dot.active { background: var(--primary, #1a5e1a); }
+#globalAdBanner .close-ad {
+    position: absolute; top: -12px; right: 10px;
+    background: #e74c3c; color: white;
+    width: 24px; height: 24px; border-radius: 50%;
+    font-size: 16px; font-weight: bold; line-height: 22px;
+    cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    border: 2px solid white; z-index: 10;
+}
+.fab { transition: bottom 0.3s; }
+.fab.banner-active { bottom: 110px !important; }
+body.has-banner { padding-bottom: 105px !important; }
+
+ /* --- নতুন প্রিন্ট এবং রিপোর্ট স্টাইল (Start) --- */
+
+/* A4 পেজ সেটআপ */
+.print-a4-page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 10mm;
+    margin: 0 auto;
+    background: white;
+    box-sizing: border-box;
+    overflow: hidden;
+    page-break-after: always;
+    position: relative;
+    font-family: 'SutonnyOMJ', sans-serif; /* বাংলা ফন্ট */
+}
+
+/* ৬টি কার্ড প্রতি পেজে (বকেয়া তালিকা) */
+.grid-6-per-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 15px;
+    height: 100%;
+}
+
+/* ২টি কার্ড প্রতি পেজে (রুটিন) */
+.grid-2-per-page {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, calc(50% - 8px));
+    gap: 16px;
+    height: 100%;
+}
+
+/* A4 Landscape পেজ — ২টি কার্ড পাশাপাশি */
+.print-a4-landscape {
+    width: 297mm;
+    height: 210mm;
+    padding: 10mm;
+    margin: 0 auto;
+    background: white;
+    box-sizing: border-box;
+    overflow: hidden;
+    page-break-after: always;
+    position: relative;
+}
+.grid-2-landscape {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10mm;
+    height: 100%;
+}
+@media print {
+    .print-a4-landscape { margin: 0; }
+}
+
+/* ইনপুট ফিল্ড ডিজাইন */
+.money-input { width: 80px; padding: 5px; border: 1px solid #ccc; border-radius: 4px; text-align: right; }
+.routine-row input { font-size: 13px; }
+
+/* --- পুরস্কার কার্ড প্রিন্ট স্টাইল --- */
+.prize-page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 8mm;
+    box-sizing: border-box;
+    page-break-after: always;
+    background: #fff;
+}
+.prize-card-grid {
+    display: grid;
+    gap: 8mm;
+    height: calc(297mm - 16mm);
+}
+.prize-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+@media print {
+    .prize-page {
+        margin: 0;
+        box-shadow: none;
+    }
+    .prize-card {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+}
+/* --- নতুন প্রিন্ট এবং রিপোর্ট স্টাইল (End) --- */
+
+
+/* --- START: ইনফরমেশন সেকশন ডিজাইন --- */
+.info-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.info-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 4px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+}
+
+.info-card-header {
+    background: #fdfdfd;
+    padding: 15px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.info-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.info-icon-box {
+    width: 35px;
+    height: 35px;
+    background: rgba(26, 94, 26, 0.1);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.info-card-body {
+    padding: 20px;
+    color: #444;
+    font-size: 15px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    flex-grow: 1;
+}
+
+.info-card-body a { color: var(--info); text-decoration: none; font-weight: 600; }
+.info-card-body a:hover { text-decoration: underline; }
+
+.info-admin-actions { display: flex; gap: 10px; }
+.info-admin-actions i { cursor: pointer; font-size: 15px; padding: 5px; border-radius: 4px; transition: 0.2s; }
+.info-btn-edit { color: var(--info); background: rgba(52, 152, 219, 0.1); }
+.info-btn-delete { color: var(--danger); background: rgba(231, 76, 60, 0.1); }
+
+.icon-select-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 10px; }
+.icon-option { text-align: center; padding: 10px; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; font-size: 18px; transition: all 0.2s; }
+.icon-option:hover, .icon-option.selected { background-color: var(--primary); color: white; border-color: var(--primary); }
+/* --- END: ইনফরমেশন সেকশন ডিজাইন --- */
+
+ /* হাজিরা বাটন ডিজাইন */
+.att-btn-container { display: flex; gap: 5px; } /* বাটনগুলো পাশাপাশি রাখবে */
+
+.att-btn {
+    flex: 1; padding: 6px; border: 1px solid #ddd; background: white;
+    cursor: pointer; border-radius: 4px; font-weight: bold;
+}
+
+/* উপস্থিত বাটন চাপলে সবুজ হবে */
+.att-btn.active-present { background: #28a745; color: white; border-color: #28a745; }
+
+/* অনুপস্থিত বাটন চাপলে লাল হবে */
+.att-btn.active-absent { background: #dc3545; color: white; border-color: #dc3545; }
+
+/* আগের দিনের অনুপস্থিতি ব্যাজ */
+.prev-absent-badge {
+    display: inline-block;
+    font-size: 10px;
+    background: #fdecea;
+    color: #c0392b;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin-top: 2px;
+    font-weight: normal;
+    white-space: nowrap;
+    vertical-align: middle;
+    margin-left: 4px;
+}
+
+/* হাজিরা তালিকায় নামের ঘর */
+#adminAttendanceTableBody td:nth-child(2) {
+    line-height: 1.5;
+}
+
+/* ছুটি বাটন চাপলে হলুদ হবে */
+.att-btn.active-leave { background: #ffc107; color: black; border-color: #ffc107; }
+
+/* বাল্ক অ্যাকশন বাটন এরিয়া */
+.bulk-att-actions { margin: 10px 0; padding: 10px; background: #f1f1f1; border-radius: 5px; display: none; gap: 10px; }
+
+
+/* ===== Menu Page Grid ===== */
+.menu-page-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.menu-page-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    padding: 20px 10px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #f0f0f0;
+}
+
+.menu-page-card:hover, .menu-page-card:active {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.13);
+}
+
+.menu-page-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-size: 24px;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.menu-page-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #444;
+    line-height: 1.3;
+}
+
+@media (max-width: 360px) {
+    .menu-page-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* ===== End Menu Page Grid ===== */
+
+/* ===== ক্যাটাগরি ভিত্তিক ফি CSS ===== */
+.fee-category-block{border:1.5px solid #d4e8d4;border-radius:12px;margin-bottom:14px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.fee-category-header{background:linear-gradient(135deg,#1a5e1a,#27ae60);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.fee-category-name{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:7px;}
+.fee-cat-btn{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.4);color:#fff;border-radius:6px;padding:3px 10px;font-size:0.8rem;cursor:pointer;font-family:inherit;}
+.fee-cat-btn:hover{background:rgba(255,255,255,0.32);}
+.fee-heads-list{padding:10px 14px;display:flex;flex-direction:column;gap:8px;}
+.fee-head-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;background:#f6faf6;border:1px solid #d4e8d4;gap:8px;flex-wrap:wrap;}
+.fee-head-info{flex:1;min-width:120px;}
+.fee-head-title{font-weight:700;font-size:0.95rem;color:#1a3a1a;}
+.fee-head-meta{font-size:0.8rem;color:#666;margin-top:2px;}
+.fee-amount-badge{background:#e8f5e9;color:#1a5e1a;border:1px solid #a5d6a7;border-radius:20px;padding:2px 10px;font-size:0.85rem;font-weight:700;white-space:nowrap;}
+.fee-head-btns{display:flex;gap:5px;flex-wrap:wrap;}
+.fee-collect-btn{background:var(--primary);color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:inherit;}
+.fee-collect-btn:hover{opacity:0.88;}
+.fee-empty-cat{color:#aaa;font-size:0.88rem;text-align:center;padding:12px 0;font-style:italic;}
+.fee-no-cat{text-align:center;padding:40px 20px;color:#999;}
+.fee-no-cat i{font-size:2.5rem;margin-bottom:10px;color:#ccc;display:block;}
+/* ===== ক্যাটাগরি ফি CSS শেষ ===== */
+/* ===== NAC form UI CSS (always loaded) ===== */
+/* ===== নতুন আধুনিক প্রবেশপত্র সিস্টেম CSS ===== */
+.nac-section-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin: 18px 0 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.nac-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #f4f8f4;
+    margin-bottom: 7px;
+    border: 1px solid #e0ede0;
+}
+.nac-toggle-label {
+    font-size: 0.95rem;
+    color: #333;
+    font-weight: 500;
+}
+.nac-per-page-btn {
+    padding: 7px 20px;
+    border: 2px solid var(--primary);
+    border-radius: 20px;
+    background: white;
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+}
+.nac-per-page-btn.active {
+    background: var(--primary);
+    color: white;
+}
+.nac-preview-btn {
+    background: var(--info);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: 0.2s;
+}
+.nac-preview-btn:hover { background: #2176ae; }
+.nac-print-btn {
+    background: var(--success);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: 0.2s;
+}
+.nac-print-btn:hover { background: #1a8a48; }
+
+/* মডাল */
